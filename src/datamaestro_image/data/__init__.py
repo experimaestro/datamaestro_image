@@ -1,30 +1,27 @@
-from datamaestro.data import Base
-from datamaestro.data.ml import Supervised
 from experimaestro import Param
+from datamaestro import metadata
+from datamaestro.data import Base
+from datamaestro.data.ml import Supervised, Train, Validation, Test
 from datamaestro.definitions import argument, datatasks, datatags
 from datamaestro.data.tensor import IDX
 
 
 class Images(Base):
-    pass
+    """Base class for all datasets made of images"""
 
 
 class IDXImage(IDX, Images):
-    pass
+    """Image in the IDX format"""
 
 
-@datatasks("image classification")
-@datatags("images")
-class ImageClassification(Supervised):
+@metadata(tags="images", tasks="image classification")
+class ImageClassification(Supervised[Train, Validation, Test]):
     """Image classification dataset"""
 
     pass
 
 
-@argument("images", Images)
-@argument("labels", Base)
-@datatasks("image classification")
-@datatags("images")
+@metadata(tags="images", tasks="image classification")
 class LabelledImages(Base):
     """Image classification dataset
 

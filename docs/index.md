@@ -1,4 +1,4 @@
-# Text-related datasets
+# Image-related datasets
 
 This [datamaestro](https://github.com/bpiwowar/datamaestro) plugin covers image-related datasets.
 
