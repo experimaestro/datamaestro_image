@@ -1,14 +1,12 @@
 [build-system]
-requires = [
-    "setuptools >=30.3.0",
-    "setuptools_scm",
-]
-build-backend = "setuptools.build_meta"
+requires = ["hatchling", "hatch-vcs"]
+build-backend = "hatchling.build"
 
 [project]
 name = "datamaestro_image"
 authors = [{name = "Benjamin Piwowarski", email = "benjamin@piwowarski.fr"}]
-description = '"Image related datasets"'
+description = "Image related datasets"
+readme = "README.md"
 license = {text = "GPL-3"}
 keywords = ["dataset manager"]
 classifiers = [
@@ -17,21 +15,20 @@ classifiers = [
     "License :: OSI Approved :: GNU General Public License v3 (GPLv3)",
     "Operating System :: OS Independent",
     "Programming Language :: Python",
-    "Programming Language :: Python :: 3.8",
-    "Programming Language :: Python :: 3.9",
-    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
     "Topic :: Software Development :: Libraries :: Python Modules",
 ]
-dynamic = ["readme", "version"]
-requires-python = ">= 3.8"
+dynamic = ["version"]
+requires-python = ">=3.11"
 dependencies = [
     "datamaestro>=1.17.1",
     "experimaestro>=2.5.0,<4",
 ]
-
-[tool.setuptools_scm]
-write_to = "src/datamaestro_image/version.py"
-fallback_version = "0.0.0-dev"
 
 [project.urls]
 Homepage = "https://github.com/experimaestro/datamaestro_image"
@@ -39,28 +36,36 @@ Homepage = "https://github.com/experimaestro/datamaestro_image"
 [project.entry-points."datamaestro.repositories"]
 image = "datamaestro_image:Repository"
 
+[tool.hatch.version]
+source = "vcs"
 
-[project.optional-dependencies]
-test = ["tox"]
+[tool.hatch.version.raw-options]
+local_scheme = "no-local-version"
 
-[tool.setuptools]
-zip-safe = false
-include-package-data = true
-platforms = ["any"]
-license-files = ["LICENSE"]
+[tool.hatch.build.hooks.vcs]
+version-file = "src/datamaestro_image/version.py"
 
-[tool.setuptools.dynamic]
-readme = {file = ["README.md", "CHANGELOG.md"], content-type = "text/markdown"}
+[tool.hatch.build.targets.sdist]
+include = [
+    "/src",
+    "/README.md",
+    "/LICENSE",
+    "/pyproject.toml",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/datamaestro_image"]
 
 [tool.mypy]
-python_version = "3.8"
+python_version = "3.11"
 warn_unused_ignores = true
 
 [dependency-groups]
 dev = [
     "docutils>=0.21.2",
+    "git-cliff>=2.11.0",
     "pytest>=8.3.5",
-    "ruff>=0.8",
+    "ruff>=0.17",
     "sphinx>=7",
     "sphobjinv>=2.3.1.3",
 ]
@@ -70,6 +75,7 @@ testpaths = ["src/datamaestro_image"]
 
 [tool.ruff]
 line-length = 88
+target-version = "py311"
 
 [tool.ruff.lint]
 select = [
@@ -78,6 +84,10 @@ select = [
     "W",      # pycodestyle warnings
     "C90",    # mccabe complexity
     "T20",    # print statements
+    "UP006",  # list[int], not List[int]
+    "UP007",  # X | Y, not Union[X, Y]
+    "UP035",  # no deprecated typing imports
+    "UP045",  # X | None, not Optional[X]
 ]
 ignore = [
     "E501",   # line too long (handled by formatter)

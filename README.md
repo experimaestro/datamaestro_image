@@ -1,4 +1,4 @@
-[![CircleCI](https://circleci.com/gh/experimaestro/datamaestro_image.svg?style=svg)](https://circleci.com/gh/experimaestro/datamaestro) [![PyPI version](https://badge.fury.io/py/datamaestro-image.svg)](https://badge.fury.io/py/datamaestro-image)
+[![Python package](https://github.com/experimaestro/datamaestro_image/actions/workflows/pytest.yml/badge.svg)](https://github.com/experimaestro/datamaestro_image/actions/workflows/pytest.yml) [![PyPI version](https://badge.fury.io/py/datamaestro-image.svg)](https://badge.fury.io/py/datamaestro-image)
 
 # Image-related datasets
 
