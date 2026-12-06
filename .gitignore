@@ -6,3 +6,4 @@ site
 dist
 test-reports/
 .tox/
+src/datamaestro_image/version.py

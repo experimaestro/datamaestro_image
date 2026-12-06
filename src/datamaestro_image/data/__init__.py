@@ -2,7 +2,6 @@ from experimaestro import Param
 from datamaestro import metadata
 from datamaestro.data import Base
 from datamaestro.data.ml import Supervised, Train, Validation, Test
-from datamaestro.definitions import argument, datatasks, datatags
 from datamaestro.data.tensor import IDX
 
 

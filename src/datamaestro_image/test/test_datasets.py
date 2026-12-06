@@ -3,11 +3,15 @@
 import unittest
 
 from datamaestro.test import DatasetTests
-from datamaestro import Context
 
 
 class MainTest(DatasetTests, unittest.TestCase):
-    pass
+    def test_ids(self):
+        """Dataset ids should not change"""
+        assert {dataset.id for dataset in self.repository} == {
+            "com.lecun.mnist",
+            "hk.edu.cuhk.ie.mmlab.celeba",
+        }
 
 
 if __name__ == "__main__":
