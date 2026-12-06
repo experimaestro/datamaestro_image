@@ -6,9 +6,16 @@ name: Upload Python Package
 on:
   release:
     types: [created]
+  # Publishes an existing release (e.g. when its publication failed)
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Tag of the release
+        required: true
 
 jobs:
   deploy:
+    environment: pypi  # As set for the trusted publisher on PyPI
     permissions:
       contents: write  # Required to update release notes
       id-token: write  # Required for PyPI trusted publishing
@@ -17,6 +24,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
+          ref: ${{ inputs.tag || github.ref }}
           fetch-depth: 0  # Needed for hatch-vcs to determine version
           fetch-tags: true
 
@@ -41,6 +49,7 @@ jobs:
       - name: Update release notes
         uses: softprops/action-gh-release@v3
         with:
+          tag_name: ${{ inputs.tag || github.ref_name }}
           body_path: release-notes.md
 
       - name: Build python package
